@@ -7,10 +7,10 @@ Washington recorded 380,065 electric vehicle title and registration transactions
 
 I used the Washington Department of Licensing's Electric Vehicle Title and Registration Activity file from my cloud data assignment. One row is one transaction. A vehicle can generate an original title, an original registration and later renewals, so a transaction count measures paperwork rather than the size of the fleet. I used Washington addresses and the four complete calendar years from 2022 through 2025. The archived file also includes part of 2026.
 
-[Washington Department of Licensing dataset](https://data.wa.gov/Transportation/Electric-Vehicle-Title-and-Registration-Activity/rpr4-cgyd/about_data) · [November 2026 Parquet snapshot](https://github.com/Ochirtbilguun/wa-ev-data/releases/tag/v1.0)
+The notebook reads a smaller copy of the November 2026 snapshot containing the six columns used below. It keeps all 1,926,507 transaction rows before the state and year filters. [Washington Department of Licensing dataset](https://data.wa.gov/Transportation/Electric-Vehicle-Title-and-Registration-Activity/rpr4-cgyd/about_data) · [Original Parquet snapshot](https://github.com/Ochirtbilguun/wa-ev-data/releases/tag/v1.0)
 >>>malloy
 #" One row per title or registration transaction at a Washington address during 2022 through 2025.
-source: ev_raw is duckdb.table('https://github.com/Ochirtbilguun/wa-ev-data/releases/download/v1.0/ev_zstd.parquet') extend {
+source: ev_raw is duckdb.table('https://raw.githubusercontent.com/Ochirtbilguun/wa-ev-data/main/ev_activity.parquet') extend {
   where: state = 'WA' and _year >= 2022 and _year <= 2025
 }
 >>>markdown
