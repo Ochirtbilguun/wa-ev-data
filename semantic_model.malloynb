@@ -1,0 +1,282 @@
+>>>markdown
+# What drives Washington's EV registration workload?
+
+**Ochirtbilguun Caldwell · MSBA 604 · Malloy Assignment 4**
+
+Washington recorded 380,065 electric vehicle title and registration transactions in 2025. How much of that work came from renewals, and did Spokane look like the rest of the state?
+
+I used the Washington Department of Licensing's Electric Vehicle Title and Registration Activity file from my cloud data assignment. One row is one transaction. A vehicle can generate an original title, an original registration and later renewals, so a transaction count measures paperwork rather than the size of the fleet. I used Washington addresses and the four complete calendar years from 2022 through 2025. The archived file also includes part of 2026.
+
+[Washington Department of Licensing dataset](https://data.wa.gov/Transportation/Electric-Vehicle-Title-and-Registration-Activity/rpr4-cgyd/about_data) · [November 2026 Parquet snapshot](https://github.com/Ochirtbilguun/wa-ev-data/releases/tag/v1.0)
+>>>malloy
+#" One row per title or registration transaction at a Washington address during 2022 through 2025.
+source: ev_raw is duckdb.table('https://github.com/Ochirtbilguun/wa-ev-data/releases/download/v1.0/ev_zstd.parquet') extend {
+  where: state = 'WA' and _year >= 2022 and _year <= 2025
+}
+>>>markdown
+## Before refactoring
+
+**1. How much work did the state process each year, and what share was renewals?** Each percentage uses all transactions in its year as the denominator.
+>>>malloy
+run: ev_raw -> {
+  group_by: activity_year is _year
+  aggregate:
+    records is count()
+    renewal_share is count() { where: transaction_type = 'Registration Renewal' } / count()
+  order_by: activity_year asc
+}
+>>>markdown
+**2. Which five counties recorded the most transactions, and how common were renewals in each?**
+>>>malloy
+run: ev_raw -> {
+  group_by: county
+  aggregate:
+    records is count()
+    renewal_share is count() { where: transaction_type = 'Registration Renewal' } / count()
+  order_by: records desc, county asc
+  limit: 5
+}
+>>>markdown
+**3. How much activity came from each powertrain?** Hydrogen vehicles are rare enough to disappear in a chart, so I kept them as their own category.
+>>>malloy
+run: ev_raw -> {
+  group_by:
+    powertrain is clean_alternative_fuel_vehicle_type ?
+      pick 'Battery electric' when = 'Battery Electric Vehicle (BEV)'
+      pick 'Plug-in hybrid' when = 'Plug-in Hybrid Electric Vehicle (PHEV)'
+      pick 'Hydrogen' when = 'Hydrogen Powered Vehicle'
+      else 'Other or unknown'
+  aggregate: records is count()
+  order_by: records desc, powertrain asc
+}
+>>>markdown
+**4. Which five makes accounted for the most transactions?**
+>>>malloy
+run: ev_raw -> {
+  group_by: make
+  aggregate: records is count()
+  order_by: records desc, make asc
+  limit: 5
+}
+>>>markdown
+### What I kept retyping
+
+| Expression | Where it appears | Name in the model |
+| --- | --- | --- |
+| `count()` | All four queries | `transaction_count` |
+| `transaction_type = 'Registration Renewal'` | Both renewal calculations | `is_renewal` |
+| Filtered renewal count divided by all rows | Annual and county comparisons | `pct_renewal` |
+| Long vehicle-type labels | Powertrain grouping and later battery-electric counts | `powertrain` and `is_bev` |
+
+## Step 1. Define the measures
+
+I gave the total, the two filtered counts and their shares names. This lets me change the grouping from year to county without rewriting the denominator.
+>>>malloy
+#" Counts activity in the selected years and geography.
+source: ev_counts is ev_raw extend {
+  measure:
+    #" Number of transaction rows, including renewals and title activity.
+    # number="#,##0"
+    transaction_count is count()
+}
+
+#" First pass at the measures, with the category tests written directly in the filters.
+source: ev_measures is ev_counts extend {
+  measure:
+    #" Rows recorded as Registration Renewal.
+    renewal_count is transaction_count { where: transaction_type = 'Registration Renewal' }
+    #" Share of all transaction rows recorded as renewals.
+    # percent
+    pct_renewal is renewal_count / transaction_count
+    #" Transactions for vehicles classified as battery electric.
+    bev_count is transaction_count { where: clean_alternative_fuel_vehicle_type = 'Battery Electric Vehicle (BEV)' }
+    #" Battery-electric transactions divided by all transactions in the group.
+    # percent
+    pct_bev is bev_count / transaction_count
+}
+>>>malloy
+run: ev_measures -> {
+  group_by: activity_year is _year
+  aggregate: transaction_count, pct_renewal
+  order_by: activity_year asc
+}
+>>>markdown
+All four years match the first query. For example, 2025 still has 380,065 transactions, and 196,587 of them were renewals (51.72%).
+
+## Step 2. Define the dimensions
+
+I shortened the state's vehicle-type column name and gave `_year` the label `activity_year` so it is easy to distinguish from model year. The vehicle ID repeats across transactions, and the file supplies no transaction-level key. I left the primary key unset so repeated activity stays in the count.
+>>>malloy
+#" Transaction records with readable year, powertrain and renewal fields.
+source: ev_classified is ev_counts extend {
+  rename: vehicle_type is clean_alternative_fuel_vehicle_type
+  dimension:
+    #" Calendar year of the title or registration transaction.
+    activity_year is _year
+    #" True only for the state's Registration Renewal transaction type.
+    is_renewal is transaction_type = 'Registration Renewal'
+    #" Short powertrain label from the state's vehicle type, with a fallback for unrecognized or missing values.
+    powertrain is vehicle_type ?
+      pick 'Battery electric' when = 'Battery Electric Vehicle (BEV)'
+      pick 'Plug-in hybrid' when = 'Plug-in Hybrid Electric Vehicle (PHEV)'
+      pick 'Hydrogen' when = 'Hydrogen Powered Vehicle'
+      else 'Other or unknown'
+    #" True for battery-electric activity. Plug-in hybrids and hydrogen vehicles are separate categories.
+    is_bev is powertrain = 'Battery electric'
+  measure:
+    #" Count of transaction rows that are registration renewals.
+    renewal_count is transaction_count { where: is_renewal }
+    #" Renewals as a share of all transaction rows in the current group.
+    # percent
+    pct_renewal is renewal_count / transaction_count
+    #" Count of transaction rows for battery-electric vehicles.
+    bev_count is transaction_count { where: is_bev }
+    #" Battery-electric transactions as a share of all transaction rows in the current group.
+    # percent
+    pct_bev is bev_count / transaction_count
+}
+>>>malloy
+run: ev_classified -> {
+  group_by: powertrain
+  aggregate: transaction_count
+  order_by: transaction_count desc, powertrain asc
+}
+>>>markdown
+The three counts match the third raw query exactly. There are 886,997 battery-electric transactions, 232,092 plug-in hybrid transactions and 40 hydrogen transactions. Together they account for all 1,119,129 records in scope.
+
+## Step 3. Save four reusable views
+
+The line chart tracks the renewal share over time. The bar charts compare transaction volume across counties, powertrains and makes. Sorting ties by name keeps the rankings consistent.
+>>>malloy
+#" Washington EV activity, with reusable definitions and four chart views.
+source: ev is ev_classified extend {
+  # line_chart
+  view: renewal_share_by_year is {
+    group_by: activity_year
+    aggregate: pct_renewal
+    order_by: activity_year asc
+  }
+  # bar_chart
+  view: top_counties is {
+    group_by: county
+    aggregate: transaction_count
+    order_by: transaction_count desc, county asc
+    limit: 5
+  }
+  # bar_chart
+  view: by_powertrain is {
+    group_by: powertrain
+    aggregate: transaction_count
+    order_by: transaction_count desc, powertrain asc
+  }
+  # bar_chart
+  view: top_makes is {
+    group_by: make
+    aggregate: transaction_count
+    order_by: transaction_count desc, make asc
+    limit: 5
+  }
+}
+>>>markdown
+**Renewal share by year.** Renewals made up 42.67% of transactions in 2023 and 51.72% in 2025.
+>>>malloy
+run: ev -> renewal_share_by_year
+>>>markdown
+**Top counties.** King County alone recorded 567,265 transactions across the four years.
+>>>malloy
+run: ev -> top_counties
+>>>markdown
+**Powertrain mix.** The battery-electric category contributed over three times as many transactions as plug-in hybrids.
+>>>malloy
+run: ev -> by_powertrain
+>>>markdown
+**Top makes.** Tesla led with 475,276 transactions. Chevrolet and Nissan followed with 78,647 and 76,419.
+>>>malloy
+run: ev -> top_makes
+>>>markdown
+## Step 4. Nest the views
+
+**1. Profile the three busiest counties.** Each row has its own renewal trend and powertrain breakdown.
+>>>malloy
+run: ev -> {
+  group_by: county
+  aggregate: transaction_count, pct_renewal
+  nest: renewal_share_by_year, by_powertrain
+  order_by: transaction_count desc, county asc
+  limit: 3
+}
+>>>markdown
+King, Snohomish and Pierce led in total work. Renewals accounted for 48.63% of King's activity compared with 42.44% in Pierce.
+
+**2. Which three makes lead within each powertrain?** I shortened the saved five-make view to three inside the nest.
+>>>malloy
+run: ev -> {
+  group_by: powertrain
+  aggregate: transaction_count
+  nest: leading_three_makes is top_makes + { limit: 3 }
+  order_by: transaction_count desc, powertrain asc
+}
+>>>markdown
+Tesla led battery-electric activity with 475,276 transactions, while Toyota led plug-in hybrids with 37,933. Only two makes appear in the hydrogen group, with 38 Toyota transactions and two Hyundai transactions.
+
+**3. How does the statewide workload break down?** The dashboard puts the totals beside the trend and category charts.
+>>>malloy
+# dashboard
+run: ev -> {
+  aggregate: transaction_count, renewal_count, pct_renewal, pct_bev
+  nest: renewal_share_by_year, top_counties, by_powertrain, top_makes
+}
+>>>markdown
+Across all four years, renewals accounted for 534,373 of 1,119,129 transactions (47.75%). Battery-electric vehicles accounted for 79.26% of all activity.
+
+**4. What does the same report look like for Spokane?** I saved a report that nests three views, then applied one county filter.
+>>>malloy
+#" County reporting model. A county filter applies to both headline measures and all nested charts.
+source: ev_reports is ev extend {
+  # dashboard
+  view: county_report is {
+    aggregate: transaction_count, pct_renewal, pct_bev
+    nest: renewal_share_by_year, by_powertrain, top_makes
+  }
+}
+>>>malloy
+run: ev_reports -> county_report + { where: county = 'Spokane' }
+>>>markdown
+Spokane recorded 31,158 transactions. Of those, 21,935 were battery-electric and 9,223 were plug-in hybrid. The renewal share rose from 41.17% in 2023 to 48.99% in 2025.
+
+## Exploring with my model
+
+**1. How far apart were Spokane and King County in their battery-electric shares?** Using each county's own total makes the comparison meaningful despite the difference in volume.
+>>>malloy
+run: ev -> {
+  where: county = 'Spokane' | 'King'
+  group_by: county
+  aggregate: bev_count, transaction_count, pct_bev
+  order_by: pct_bev desc
+}
+>>>markdown
+Battery-electric vehicles accounted for 70.40% of Spokane transactions and 81.60% of King County transactions. That puts Spokane 11.20 percentage points lower.
+
+**2. Among counties with at least 10,000 transactions, which had the highest renewal share?** The cutoff keeps a handful of renewals in a small county from driving the ranking.
+>>>malloy
+run: ev -> {
+  group_by: county
+  aggregate: renewal_count, transaction_count, pct_renewal
+  having: transaction_count >= 10000
+  order_by: pct_renewal desc, county asc
+  limit: 5
+}
+>>>markdown
+Island County ranked first. Of its 11,963 transactions, 6,239 were renewals (52.15%). King had more renewals in total, but its share was lower at 48.63%.
+
+**3. Does the statewide plug-in hybrid leader also lead in Spokane?** I filtered the saved make ranking to Spokane plug-in hybrids.
+>>>malloy
+run: ev -> top_makes + {
+  where: county = 'Spokane' and powertrain = 'Plug-in hybrid'
+}
+>>>markdown
+The leader changed. Toyota led statewide, but Jeep came first in Spokane with 1,665 plug-in hybrid transactions, ahead of Toyota's 1,124 and Chevrolet's 1,057.
+
+## What I learned
+
+King County had the most renewals, so I expected it to rank first on renewal share too. Switching from a count to a percentage put Island County on top among counties with at least 10,000 transactions. Once I defined a renewal in the model, I could make that comparison without rewriting the calculation for each county.
