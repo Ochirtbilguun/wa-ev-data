@@ -1,0 +1,383 @@
+{
+  "default_profile": "maya",
+  "profiles": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "default_requirement": "wants",
+      "about": "32 years old. Looking for a long-term relationship. Accepts a partner with any listed family plan."
+    },
+    {
+      "id": "theo",
+      "name": "Theo",
+      "default_requirement": "wants",
+      "about": "34 years old. Looking for a long-term relationship. Partner's family plan must be: wants children."
+    },
+    {
+      "id": "casey",
+      "name": "Casey",
+      "default_requirement": "undecided",
+      "about": "31 years old. Looking for a long-term relationship. Partner's family plan must be: wants children."
+    },
+    {
+      "id": "jules",
+      "name": "Jules",
+      "default_requirement": "no",
+      "about": "33 years old. Looking for a long-term relationship. Partner's family plan must be: does not want children."
+    },
+    {
+      "id": "riley",
+      "name": "Riley",
+      "default_requirement": "no",
+      "about": "30 years old. Looking for casual dating. Accepts a partner with any listed family plan."
+    },
+    {
+      "id": "devon",
+      "name": "Devon",
+      "default_requirement": "undecided",
+      "about": "35 years old. Looking for casual dating. Accepts a partner with any listed family plan."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "wants",
+      "label": "Wants children"
+    },
+    {
+      "id": "no",
+      "label": "Does not want children"
+    },
+    {
+      "id": "undecided",
+      "label": "Undecided about children"
+    }
+  ],
+  "control_label": "My family plan",
+  "control_help": "Change the selected person's own answer. Other people's requirements stay fixed.",
+  "cases": {
+    "maya": {
+      "wants": {
+        "eligible_count": 2,
+        "match": {
+          "name": "Theo",
+          "introduction": "Maya and Theo both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+          "evidence": [
+            "Maya: \"I like live guitar music in a small venue.\"",
+            "Theo: \"I catch acoustic bands at a neighborhood concert venue.\""
+          ],
+          "question": "If you could pick one small live show for a first date, who would play?"
+        },
+        "reason": "",
+        "excluded": [
+          "Jules: Jules's family-plan requirement",
+          "Riley: Maya's relationship-goal requirement and Riley's relationship-goal requirement",
+          "Devon: Maya's relationship-goal requirement and Devon's relationship-goal requirement"
+        ]
+      },
+      "no": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Jules",
+          "introduction": "Maya and Jules both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+          "evidence": [
+            "Maya: \"I like live guitar music in a small venue.\"",
+            "Jules: \"My favorite nights involve a jazz concert and a live band.\""
+          ],
+          "question": "If you could pick one small live show for a first date, who would play?"
+        },
+        "reason": "",
+        "excluded": [
+          "Theo: Theo's family-plan requirement",
+          "Casey: Casey's family-plan requirement",
+          "Riley: Maya's relationship-goal requirement and Riley's relationship-goal requirement",
+          "Devon: Maya's relationship-goal requirement and Devon's relationship-goal requirement"
+        ]
+      },
+      "undecided": {
+        "eligible_count": 0,
+        "match": null,
+        "reason": "Every other profile fails at least one stated requirement. Examples: Theo: Theo's family-plan requirement; Casey: Casey's family-plan requirement.",
+        "excluded": [
+          "Theo: Theo's family-plan requirement",
+          "Casey: Casey's family-plan requirement",
+          "Jules: Jules's family-plan requirement",
+          "Riley: Maya's relationship-goal requirement and Riley's relationship-goal requirement",
+          "Devon: Maya's relationship-goal requirement and Devon's relationship-goal requirement"
+        ]
+      }
+    },
+    "theo": {
+      "wants": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Maya",
+          "introduction": "Theo and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+          "evidence": [
+            "Theo: \"I catch acoustic bands at a neighborhood concert venue.\"",
+            "Maya: \"I like live guitar music in a small venue.\""
+          ],
+          "question": "If you could pick one small live show for a first date, who would play?"
+        },
+        "reason": "",
+        "excluded": [
+          "Casey: Theo's family-plan requirement",
+          "Jules: Theo's family-plan requirement and Jules's family-plan requirement",
+          "Riley: Theo's relationship-goal requirement and Theo's family-plan requirement and Riley's relationship-goal requirement",
+          "Devon: Theo's relationship-goal requirement and Theo's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      },
+      "no": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Maya",
+          "introduction": "Theo and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+          "evidence": [
+            "Theo: \"I catch acoustic bands at a neighborhood concert venue.\"",
+            "Maya: \"I like live guitar music in a small venue.\""
+          ],
+          "question": "If you could pick one small live show for a first date, who would play?"
+        },
+        "reason": "",
+        "excluded": [
+          "Casey: Theo's family-plan requirement and Casey's family-plan requirement",
+          "Jules: Theo's family-plan requirement",
+          "Riley: Theo's relationship-goal requirement and Theo's family-plan requirement and Riley's relationship-goal requirement",
+          "Devon: Theo's relationship-goal requirement and Theo's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      },
+      "undecided": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Maya",
+          "introduction": "Theo and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+          "evidence": [
+            "Theo: \"I catch acoustic bands at a neighborhood concert venue.\"",
+            "Maya: \"I like live guitar music in a small venue.\""
+          ],
+          "question": "If you could pick one small live show for a first date, who would play?"
+        },
+        "reason": "",
+        "excluded": [
+          "Casey: Theo's family-plan requirement and Casey's family-plan requirement",
+          "Jules: Theo's family-plan requirement and Jules's family-plan requirement",
+          "Riley: Theo's relationship-goal requirement and Theo's family-plan requirement and Riley's relationship-goal requirement",
+          "Devon: Theo's relationship-goal requirement and Theo's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      }
+    },
+    "casey": {
+      "wants": {
+        "eligible_count": 2,
+        "match": {
+          "name": "Theo",
+          "introduction": "Casey and Theo both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about outdoors.",
+          "evidence": [
+            "Casey: \"A forest hike with an old trail map is my kind of adventure.\"",
+            "Theo: \"My favorite trail follows a ridge to a mountain overlook.\""
+          ],
+          "question": "Which trail would you take someone on for their first visit, and why?"
+        },
+        "reason": "",
+        "excluded": [
+          "Jules: Casey's family-plan requirement and Jules's family-plan requirement",
+          "Riley: Casey's relationship-goal requirement and Casey's family-plan requirement and Riley's relationship-goal requirement",
+          "Devon: Casey's relationship-goal requirement and Casey's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      },
+      "no": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Maya",
+          "introduction": "Casey and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about outdoors.",
+          "evidence": [
+            "Casey: \"A forest hike with an old trail map is my kind of adventure.\"",
+            "Maya: \"A hiking trail by the river is my ideal Saturday morning.\""
+          ],
+          "question": "Which trail would you take someone on for their first visit, and why?"
+        },
+        "reason": "",
+        "excluded": [
+          "Theo: Theo's family-plan requirement",
+          "Jules: Casey's family-plan requirement",
+          "Riley: Casey's relationship-goal requirement and Casey's family-plan requirement and Riley's relationship-goal requirement",
+          "Devon: Casey's relationship-goal requirement and Casey's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      },
+      "undecided": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Maya",
+          "introduction": "Casey and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about outdoors.",
+          "evidence": [
+            "Casey: \"A forest hike with an old trail map is my kind of adventure.\"",
+            "Maya: \"A hiking trail by the river is my ideal Saturday morning.\""
+          ],
+          "question": "Which trail would you take someone on for their first visit, and why?"
+        },
+        "reason": "",
+        "excluded": [
+          "Theo: Theo's family-plan requirement",
+          "Jules: Casey's family-plan requirement and Jules's family-plan requirement",
+          "Riley: Casey's relationship-goal requirement and Casey's family-plan requirement and Riley's relationship-goal requirement",
+          "Devon: Casey's relationship-goal requirement and Casey's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      }
+    },
+    "jules": {
+      "wants": {
+        "eligible_count": 0,
+        "match": null,
+        "reason": "Every other profile fails at least one stated requirement. Examples: Maya: Jules's family-plan requirement; Theo: Jules's family-plan requirement.",
+        "excluded": [
+          "Maya: Jules's family-plan requirement",
+          "Theo: Jules's family-plan requirement",
+          "Casey: Jules's family-plan requirement",
+          "Riley: Jules's relationship-goal requirement and Riley's relationship-goal requirement",
+          "Devon: Jules's relationship-goal requirement and Jules's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      },
+      "no": {
+        "eligible_count": 0,
+        "match": null,
+        "reason": "Every other profile fails at least one stated requirement. Examples: Maya: Jules's family-plan requirement; Theo: Jules's family-plan requirement and Theo's family-plan requirement.",
+        "excluded": [
+          "Maya: Jules's family-plan requirement",
+          "Theo: Jules's family-plan requirement and Theo's family-plan requirement",
+          "Casey: Jules's family-plan requirement and Casey's family-plan requirement",
+          "Riley: Jules's relationship-goal requirement and Riley's relationship-goal requirement",
+          "Devon: Jules's relationship-goal requirement and Jules's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      },
+      "undecided": {
+        "eligible_count": 0,
+        "match": null,
+        "reason": "Every other profile fails at least one stated requirement. Examples: Maya: Jules's family-plan requirement; Theo: Jules's family-plan requirement and Theo's family-plan requirement.",
+        "excluded": [
+          "Maya: Jules's family-plan requirement",
+          "Theo: Jules's family-plan requirement and Theo's family-plan requirement",
+          "Casey: Jules's family-plan requirement and Casey's family-plan requirement",
+          "Riley: Jules's relationship-goal requirement and Riley's relationship-goal requirement",
+          "Devon: Jules's relationship-goal requirement and Jules's family-plan requirement and Devon's relationship-goal requirement"
+        ]
+      }
+    },
+    "riley": {
+      "wants": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Devon",
+          "introduction": "Riley and Devon both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+          "evidence": [
+            "Riley: \"I love cooking pasta and building a recipe around fresh basil.\"",
+            "Devon: \"I try a new soup recipe every weekend in my kitchen.\""
+          ],
+          "question": "What would you like to cook together on a slow Sunday?"
+        },
+        "reason": "",
+        "excluded": [
+          "Maya: Riley's relationship-goal requirement and Maya's relationship-goal requirement",
+          "Theo: Riley's relationship-goal requirement and Theo's relationship-goal requirement",
+          "Casey: Riley's relationship-goal requirement and Casey's relationship-goal requirement",
+          "Jules: Riley's relationship-goal requirement and Jules's relationship-goal requirement and Jules's family-plan requirement"
+        ]
+      },
+      "no": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Devon",
+          "introduction": "Riley and Devon both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+          "evidence": [
+            "Riley: \"I love cooking pasta and building a recipe around fresh basil.\"",
+            "Devon: \"I try a new soup recipe every weekend in my kitchen.\""
+          ],
+          "question": "What would you like to cook together on a slow Sunday?"
+        },
+        "reason": "",
+        "excluded": [
+          "Maya: Riley's relationship-goal requirement and Maya's relationship-goal requirement",
+          "Theo: Riley's relationship-goal requirement and Theo's relationship-goal requirement and Theo's family-plan requirement",
+          "Casey: Riley's relationship-goal requirement and Casey's relationship-goal requirement and Casey's family-plan requirement",
+          "Jules: Riley's relationship-goal requirement and Jules's relationship-goal requirement"
+        ]
+      },
+      "undecided": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Devon",
+          "introduction": "Riley and Devon both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+          "evidence": [
+            "Riley: \"I love cooking pasta and building a recipe around fresh basil.\"",
+            "Devon: \"I try a new soup recipe every weekend in my kitchen.\""
+          ],
+          "question": "What would you like to cook together on a slow Sunday?"
+        },
+        "reason": "",
+        "excluded": [
+          "Maya: Riley's relationship-goal requirement and Maya's relationship-goal requirement",
+          "Theo: Riley's relationship-goal requirement and Theo's relationship-goal requirement and Theo's family-plan requirement",
+          "Casey: Riley's relationship-goal requirement and Casey's relationship-goal requirement and Casey's family-plan requirement",
+          "Jules: Riley's relationship-goal requirement and Jules's relationship-goal requirement and Jules's family-plan requirement"
+        ]
+      }
+    },
+    "devon": {
+      "wants": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Riley",
+          "introduction": "Devon and Riley both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+          "evidence": [
+            "Devon: \"I try a new soup recipe every weekend in my kitchen.\"",
+            "Riley: \"I love cooking pasta and building a recipe around fresh basil.\""
+          ],
+          "question": "What would you like to cook together on a slow Sunday?"
+        },
+        "reason": "",
+        "excluded": [
+          "Maya: Devon's relationship-goal requirement and Maya's relationship-goal requirement",
+          "Theo: Devon's relationship-goal requirement and Theo's relationship-goal requirement",
+          "Casey: Devon's relationship-goal requirement and Casey's relationship-goal requirement",
+          "Jules: Devon's relationship-goal requirement and Jules's relationship-goal requirement and Jules's family-plan requirement"
+        ]
+      },
+      "no": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Riley",
+          "introduction": "Devon and Riley both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+          "evidence": [
+            "Devon: \"I try a new soup recipe every weekend in my kitchen.\"",
+            "Riley: \"I love cooking pasta and building a recipe around fresh basil.\""
+          ],
+          "question": "What would you like to cook together on a slow Sunday?"
+        },
+        "reason": "",
+        "excluded": [
+          "Maya: Devon's relationship-goal requirement and Maya's relationship-goal requirement",
+          "Theo: Devon's relationship-goal requirement and Theo's relationship-goal requirement and Theo's family-plan requirement",
+          "Casey: Devon's relationship-goal requirement and Casey's relationship-goal requirement and Casey's family-plan requirement",
+          "Jules: Devon's relationship-goal requirement and Jules's relationship-goal requirement"
+        ]
+      },
+      "undecided": {
+        "eligible_count": 1,
+        "match": {
+          "name": "Riley",
+          "introduction": "Devon and Riley both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+          "evidence": [
+            "Devon: \"I try a new soup recipe every weekend in my kitchen.\"",
+            "Riley: \"I love cooking pasta and building a recipe around fresh basil.\""
+          ],
+          "question": "What would you like to cook together on a slow Sunday?"
+        },
+        "reason": "",
+        "excluded": [
+          "Maya: Devon's relationship-goal requirement and Maya's relationship-goal requirement",
+          "Theo: Devon's relationship-goal requirement and Theo's relationship-goal requirement and Theo's family-plan requirement",
+          "Casey: Devon's relationship-goal requirement and Casey's relationship-goal requirement and Casey's family-plan requirement",
+          "Jules: Devon's relationship-goal requirement and Jules's relationship-goal requirement and Jules's family-plan requirement"
+        ]
+      }
+    }
+  }
+}
