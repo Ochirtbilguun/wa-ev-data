@@ -2,9 +2,9 @@
 
 **Ochirtbilguun Caldwell · Python and AI final project**
 
-Can a dating app explain why two people would both be open to an introduction? Try Maya with each of the three family plans. When she wants children, two fictional profiles qualify and Theo ranks first. Change her answer to “Does not want children” to meet Jules. Choose “Undecided about children” to see why no one qualifies.
+[Open Kindred](https://ochirtbilguun.github.io/wa-ev-data/) · [Run the Python notebook](https://colab.research.google.com/github/Ochirtbilguun/wa-ev-data/blob/kindred-final/kindred_introductions.ipynb)
 
-[Open the interactive Python app](https://marimo.app/github.com/Ochirtbilguun/wa-ev-data/blob/kindred-final/kindred_playground.py?mode=read) · [Open in Google Colab](https://colab.research.google.com/github/Ochirtbilguun/wa-ev-data/blob/kindred-final/kindred_introductions.ipynb)
+Kindred opens on its conservatory home screen. Select **Message Kindred** and describe a hobby to try the guided matchmaker. Select **Explore introductions** to see who qualifies for Maya. Under **You**, change her family plan and revisit **Discover** to see the recommendations change.
 
 ## Run the project
 
@@ -13,7 +13,7 @@ Run terminal commands from the folder containing this README.
 | Version | How to open it |
 | --- | --- |
 | Colab notebook | Open [Google Colab](https://colab.research.google.com/). Choose **File → Upload notebook**, select `kindred_introductions.ipynb`, then **Runtime → Run all**. Scroll to **Try an introduction**, change either dropdown and run that cell again. A Google account may be needed to run a hosted Colab session. |
-| Marimo app | The interactive Python link above runs the included `kindred_playground.py` in the browser. Choose a dater and family plan to recalculate a result. |
+| Marimo app | Open [the Python model walkthrough](https://marimo.app/gh/Ochirtbilguun/wa-ev-data/kindred-final?entrypoint=kindred_playground.py&mode=read) to explore the included `kindred_playground.py`. Choose a dater and family plan to recalculate a result. |
 | Local notebook | Open `kindred_introductions.ipynb` in Jupyter with a Python 3 kernel. Run all cells. In **Try an introduction**, edit the two quoted choices and rerun the cell. The Python code needs only the standard library. |
 | Browser demo | Run `python -m http.server 8000 --bind 127.0.0.1` and open [the local demo](http://127.0.0.1:8000/). Run the server from this folder so it can serve `cases.json`. Use Ctrl+C to stop. |
 | Streamlit | Run `python -m pip install -r requirements.txt`, then `python -m streamlit run app.py`. Open the Local URL printed by Streamlit. This version runs the shared Python model locally. |
@@ -24,7 +24,7 @@ The notebook contains six fictional adult profiles, 32 original activity descrip
 
 Python first checks both people's stated relationship and family-plan requirements. Only eligible people enter the ranking. More shared predicted activity topics rank first. Ties use the sum of the weaker model weights across those shared topics, then alphabetical name. For the strongest shared topic, Python returns each person's original activity quote and an authored question. The model infers activity topics. It does not predict relationship success.
 
-The browser demo reads all 18 precomputed combinations. The notebook computes the current selection directly, and Streamlit computes the same collection with the exported Python module.
+GitHub Pages serves the Kindred interface, its original conservatory and six fictional preview portraits. Discover reads the ranked eligible profiles that Python exports for all 18 combinations. Message Kindred runs the learned word counts, priors and decision threshold in the browser. A recognized topic selects a follow-up question. The demo stores profile choices on the device. The notebook computes the current selection directly, and Streamlit computes the same collection with the exported Python module.
 
 ## Source and checks
 
@@ -33,7 +33,8 @@ The browser demo reads all 18 precomputed combinations. The notebook computes th
 | `kindred_introductions.ipynb` | Editable source of truth for the profiles, topic model, matching rules and walkthrough |
 | `build_cases.py` | Extracts code cells tagged `kindred-core`, runs the model, and writes the two generated files |
 | `kindred_model.py`, `cases.json` | Generated plain Python module and static results |
-| `index.html`, `app.js`, `styles.css` | Standalone browser interface |
+| `index.html`, `app.js`, `styles.css`, JPEG assets | Kindred home, Discover, Connections and profile preferences |
+| `export_interest_model.py`, `interest_model.js`, `introductions.json` | Export and run the learned topic model and build the full eligible introduction list |
 | `kindred_playground.py` | Standalone reactive Python interface for the hosted demo |
 | `app.py`, `requirements.txt` | Optional Streamlit frontend and its dependency |
 | `regression_test.py` | Verifies the three walkthrough outcomes, both sides' rules, original quotes and model behavior |
@@ -43,6 +44,8 @@ After editing the tagged cells in the notebook, save it, then run:
 ```sh
 python build_cases.py
 python build_cases.py --check
+python export_interest_model.py
+python export_interest_model.py --check
 python regression_test.py
 ```
 

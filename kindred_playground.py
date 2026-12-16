@@ -14,6 +14,9 @@ def _():
 def _(mo):
     mo.md("""
     # Kindred introductions
+    [Open the Kindred app](https://ochirtbilguun.github.io/wa-ev-data/) to meet your matchmaker on the Home screen and explore Discover.
+
+    This notebook shows the Python model behind the introductions.
     Choose a fictional dater to see who meets both people's stated requirements.
     Try Maya first. Change her family plan to see how an introduction changes.
     """)
