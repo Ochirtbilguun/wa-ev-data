@@ -1,0 +1,190 @@
+{
+  "maya": {
+    "wants": [
+      {
+        "name": "Theo",
+        "introduction": "Maya and Theo both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+        "evidence": [
+          "Maya: \"I like live guitar music in a small venue.\"",
+          "Theo: \"I catch acoustic bands at a neighborhood concert venue.\""
+        ],
+        "question": "If you could pick one small live show for a first date, who would play?"
+      },
+      {
+        "name": "Casey",
+        "introduction": "Maya and Casey both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about outdoors.",
+        "evidence": [
+          "Maya: \"A hiking trail by the river is my ideal Saturday morning.\"",
+          "Casey: \"A forest hike with an old trail map is my kind of adventure.\""
+        ],
+        "question": "Which trail would you take someone on for their first visit, and why?"
+      }
+    ],
+    "no": [
+      {
+        "name": "Jules",
+        "introduction": "Maya and Jules both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+        "evidence": [
+          "Maya: \"I like live guitar music in a small venue.\"",
+          "Jules: \"My favorite nights involve a jazz concert and a live band.\""
+        ],
+        "question": "If you could pick one small live show for a first date, who would play?"
+      }
+    ],
+    "undecided": []
+  },
+  "theo": {
+    "wants": [
+      {
+        "name": "Maya",
+        "introduction": "Theo and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+        "evidence": [
+          "Theo: \"I catch acoustic bands at a neighborhood concert venue.\"",
+          "Maya: \"I like live guitar music in a small venue.\""
+        ],
+        "question": "If you could pick one small live show for a first date, who would play?"
+      }
+    ],
+    "no": [
+      {
+        "name": "Maya",
+        "introduction": "Theo and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+        "evidence": [
+          "Theo: \"I catch acoustic bands at a neighborhood concert venue.\"",
+          "Maya: \"I like live guitar music in a small venue.\""
+        ],
+        "question": "If you could pick one small live show for a first date, who would play?"
+      }
+    ],
+    "undecided": [
+      {
+        "name": "Maya",
+        "introduction": "Theo and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about live music.",
+        "evidence": [
+          "Theo: \"I catch acoustic bands at a neighborhood concert venue.\"",
+          "Maya: \"I like live guitar music in a small venue.\""
+        ],
+        "question": "If you could pick one small live show for a first date, who would play?"
+      }
+    ]
+  },
+  "casey": {
+    "wants": [
+      {
+        "name": "Theo",
+        "introduction": "Casey and Theo both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about outdoors.",
+        "evidence": [
+          "Casey: \"A forest hike with an old trail map is my kind of adventure.\"",
+          "Theo: \"My favorite trail follows a ridge to a mountain overlook.\""
+        ],
+        "question": "Which trail would you take someone on for their first visit, and why?"
+      },
+      {
+        "name": "Maya",
+        "introduction": "Casey and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about outdoors.",
+        "evidence": [
+          "Casey: \"A forest hike with an old trail map is my kind of adventure.\"",
+          "Maya: \"A hiking trail by the river is my ideal Saturday morning.\""
+        ],
+        "question": "Which trail would you take someone on for their first visit, and why?"
+      }
+    ],
+    "no": [
+      {
+        "name": "Maya",
+        "introduction": "Casey and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about outdoors.",
+        "evidence": [
+          "Casey: \"A forest hike with an old trail map is my kind of adventure.\"",
+          "Maya: \"A hiking trail by the river is my ideal Saturday morning.\""
+        ],
+        "question": "Which trail would you take someone on for their first visit, and why?"
+      }
+    ],
+    "undecided": [
+      {
+        "name": "Maya",
+        "introduction": "Casey and Maya both describe wanting a long-term relationship. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about outdoors.",
+        "evidence": [
+          "Casey: \"A forest hike with an old trail map is my kind of adventure.\"",
+          "Maya: \"A hiking trail by the river is my ideal Saturday morning.\""
+        ],
+        "question": "Which trail would you take someone on for their first visit, and why?"
+      }
+    ]
+  },
+  "jules": {
+    "wants": [],
+    "no": [],
+    "undecided": []
+  },
+  "riley": {
+    "wants": [
+      {
+        "name": "Devon",
+        "introduction": "Riley and Devon both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+        "evidence": [
+          "Riley: \"I love cooking pasta and building a recipe around fresh basil.\"",
+          "Devon: \"I try a new soup recipe every weekend in my kitchen.\""
+        ],
+        "question": "What would you like to cook together on a slow Sunday?"
+      }
+    ],
+    "no": [
+      {
+        "name": "Devon",
+        "introduction": "Riley and Devon both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+        "evidence": [
+          "Riley: \"I love cooking pasta and building a recipe around fresh basil.\"",
+          "Devon: \"I try a new soup recipe every weekend in my kitchen.\""
+        ],
+        "question": "What would you like to cook together on a slow Sunday?"
+      }
+    ],
+    "undecided": [
+      {
+        "name": "Devon",
+        "introduction": "Riley and Devon both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+        "evidence": [
+          "Riley: \"I love cooking pasta and building a recipe around fresh basil.\"",
+          "Devon: \"I try a new soup recipe every weekend in my kitchen.\""
+        ],
+        "question": "What would you like to cook together on a slow Sunday?"
+      }
+    ]
+  },
+  "devon": {
+    "wants": [
+      {
+        "name": "Riley",
+        "introduction": "Devon and Riley both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+        "evidence": [
+          "Devon: \"I try a new soup recipe every weekend in my kitchen.\"",
+          "Riley: \"I love cooking pasta and building a recipe around fresh basil.\""
+        ],
+        "question": "What would you like to cook together on a slow Sunday?"
+      }
+    ],
+    "no": [
+      {
+        "name": "Riley",
+        "introduction": "Devon and Riley both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+        "evidence": [
+          "Devon: \"I try a new soup recipe every weekend in my kitchen.\"",
+          "Riley: \"I love cooking pasta and building a recipe around fresh basil.\""
+        ],
+        "question": "What would you like to cook together on a slow Sunday?"
+      }
+    ],
+    "undecided": [
+      {
+        "name": "Riley",
+        "introduction": "Devon and Riley both describe wanting casual dating. Each person's family plan also meets the other's stated requirement. Their activity answers suggest a conversation about cooking.",
+        "evidence": [
+          "Devon: \"I try a new soup recipe every weekend in my kitchen.\"",
+          "Riley: \"I love cooking pasta and building a recipe around fresh basil.\""
+        ],
+        "question": "What would you like to cook together on a slow Sunday?"
+      }
+    ]
+  }
+}

@@ -2,76 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f5f1">
-  <meta name="description" content="Explore how a two-sided preference check changes an introduction between fictional dating profiles.">
-  <title>Kindred · Introduction studio</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5ec">
+  <meta name="description" content="Meet Kindred, your personal matchmaker. Explore introductions with fictional profiles.">
+  <title>Kindred</title>
   <link rel="stylesheet" href="./styles.css">
-  <script src="./app.js" defer></script>
+  <script defer src="./interest_model.js"></script>
+  <script defer src="./app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#studio">Skip to preferences</a>
-  <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="wordmark" href="#main" aria-label="Kindred, back to top"><span class="brand-symbol" aria-hidden="true"></span>Kindred</a>
-      <nav aria-label="Page navigation"><a href="#studio">Try the demo</a><a href="#project">Project notes</a></nav>
-    </div>
+  <a class="skip" href="#screen">Skip to content</a>
+  <header class="site-head shell">
+    <a class="brand" href="#home" aria-label="Kindred home"><i class="leaf" aria-hidden="true"></i>Kindred</a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#discover">Discover</a><a href="#connections">Connections</a><a href="#you">You</a>
+    </nav>
   </header>
-  <main id="main" class="shell">
-    <header class="intro">
-      <h1>Find an introduction<span class="accent">.</span></h1>
-      <p>Start with Maya. Change her answer about having children to see who fits what both people are looking for.</p>
-    </header>
-    <div id="studio" class="studio">
-      <section class="controls" aria-labelledby="preferences-heading">
-        <h2 id="preferences-heading">Preferences</h2>
-        <div class="field">
-          <label for="profile">Fictional dater</label>
-          <div class="select"><select id="profile" disabled><option>Loading profiles…</option></select></div>
-          <p class="help bio" id="bio" hidden></p>
-        </div>
-        <div class="field">
-          <label for="requirement" id="requirement-label">My family plan</label>
-          <div class="select"><select id="requirement" disabled aria-describedby="requirement-help"><option>Loading preferences…</option></select></div>
-          <p id="requirement-help" class="help">Change the selected dater’s own answer about having children. Their partner’s requirements still apply.</p>
-        </div>
-        <button type="button" id="reset" hidden>Restore profile default</button>
-      </section>
-      <section class="result" aria-labelledby="result-heading" aria-busy="true" id="result">
-        <div class="result-top">
-          <div class="lines" aria-hidden="true"></div>
-          <div class="result-title">
-            <p class="overline" id="result-label">Your introduction</p>
-            <h2 id="result-heading">Loading…</h2>
-            <p id="eligible" hidden></p>
-          </div>
-        </div>
-        <div class="result-body">
-          <p class="lead" id="introduction">Getting the fictional profiles ready.</p>
-          <div class="evidence-section" id="evidence-section" hidden>
-            <h3>Why this introduction?</h3>
-            <ul id="evidence"></ul>
-          </div>
-          <div class="question-section" id="question-section" hidden>
-            <h3>Ask to break the ice</h3>
-            <p id="question"></p>
-          </div>
-        </div>
-      </section>
-    </div>
-    <p class="sr-only" id="status" role="status" aria-atomic="true"></p>
-    <section id="project" class="project" aria-labelledby="project-heading">
-      <div>
-        <h2 id="project-heading">Behind the introduction</h2>
-        <p>Python checks relationship goals and family plans in both directions. A naïve Bayes classifier learns four activity topics from 32 labeled phrases, then reads the six fictional daters’ hobby descriptions. Shared topics help rank eligible introductions and select a conversation starter. The controls display the results Python calculated for each combination.</p>
-      </div>
-      <div class="project-links">
-        <a class="primary-link" href="https://marimo.app/github.com/Ochirtbilguun/wa-ev-data/blob/kindred-final/kindred_playground.py?mode=read">Run the Python app</a>
-        <div><a href="./kindred_introductions.ipynb" download>Python notebook</a><span aria-hidden="true">·</span><a href="https://github.com/Ochirtbilguun/wa-ev-data/tree/kindred-final">Source on GitHub</a><span aria-hidden="true">·</span><a href="./source.zip" download>Download code</a></div>
-      </div>
+  <main id="screen" class="shell" tabindex="-1" aria-label="Kindred">
+    <section class="hero">
+      <div><h1>Hi, nice to meet you.</h1><p>I’m Kindred. I can help you build your profile and figure out what matters to you in a match. Want to get started?</p></div>
     </section>
   </main>
-  <footer class="shell">Kindred <span aria-hidden="true">/</span> A dating introduction demo</footer>
-  <noscript><p class="noscript">Enable JavaScript to try the controls, or <a href="./kindred_introductions.ipynb">download the Python notebook</a>.</p></noscript>
+  <footer class="shell"><span>Kindred · Fictional profile preview</span><button type="button" data-action="about">About this project</button></footer>
+  <p class="sr" id="notice" role="status" aria-live="polite"></p>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div id="sheet-content"></div></dialog>
+  <noscript>This demo needs JavaScript. You can also explore the <a href="https://colab.research.google.com/github/Ochirtbilguun/wa-ev-data/blob/kindred-final/kindred_introductions.ipynb">Python notebook</a>.</noscript>
 </body>
 </html>
